@@ -3659,6 +3659,13 @@ pe un singur chart.
 | I-979 | Radar: alertă când un bot de semnal Pionex rulează fără Stop Loss (după 10 minute de la pornire, apoi o dată pe zi cât rămâne fără) | crypto: functions/api/bot-orders.js, public/lib/bot-semnal.js, scripts/lib/politica-alerte.mjs | S | P1 | făcut (v100.400 062f29e1, colector v101.218) | ideation | 2026-11-28 |
 | I-980 | Radar „Agitate acum”: verdictele din „Bilanțul alertelor” pleacă pe Discord, fiecare o dată | crypto: scripts/lib/tura-agitate.mjs | S | P3 | făcut (v100.400 062f29e1, colector v101.218) | ideation | 2026-11-28 |
 | I-981 | Verificatorul orar de semnale: „alertă făcută în mijlocul unei poziții a regulii ⇒ așteaptă următoarea intrare”, spusă o dată, ca informare | pine-scripts: PIONEX-COMBO/verifica_semnale.py, test_verifica_semnale.py | S | P2 | făcut (28.11.2026, activ din rularea de la 16:04; fără git) | ideation | 2026-11-28 |
+| I-982 | PPST Pionex IND: frâna pe bot — socoteala scriptului (după cost, × % din fonduri × levier, de la pornirea alertei); la prag închide poziția și nu mai trimite comenzi | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | M | P1 | aprobat („ok” 28.11; v1.5 scris și probat, nelivrat — așteaptă restul modificărilor) | user | 2026-11-28 |
+| I-983 | PPST Pionex IND: prag de volatilitate la intrare (bifă) — intră doar când lumânările se mișcă destul față de cost; ieșirile nu se blochează | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P2 | propus | ideation | 2026-11-28 |
+| I-984 | PPST Pionex IND: ținta în script (bifă), trimisă prin webhook, în locul țintei din botul Pionex — scriptul și botul rămân la fel | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | M | P1 | propus | ideation | 2026-11-28 |
+| I-985 | PPST Pionex IND: liniște după ieșire (bifă) — N lumânări fără intrare nouă, contra intrărilor una după alta | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P2 | propus | ideation | 2026-11-28 |
+| I-986 | PPST Pionex IND: pauză după 3 pierderi la rând (bifă) — regula lui „3 la rând = gata”, făcută de script | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P2 | propus | ideation | 2026-11-28 |
+| I-987 | PPST Pionex IND: „agitată acum” ca în Radar (bifă) — intră doar cât moneda are 5 % pe oră sau volum de 3 ori cel obișnuit | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | M | P3 | propus | ideation | 2026-11-28 |
+| I-988 | PPST Pionex IND: ore de lucru (bifă) — nu intră în orele alese (ex. noaptea) | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P4 | propus | ideation | 2026-11-28 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
@@ -9457,3 +9464,53 @@ Respinse de sceptici (nu se repropun): Radar: riscul pe o zi cu TOATE pozițiile
 - **Impact:** Răspunsul vine singur, la cel mult o oră după alerta nouă.
 - **Riscuri/dependențe:** Doar pentru forma inputurilor v1.4; altă versiune ⇒ tăcere.
 - **Făcut 28.11.2026 (pine-scripts, fără git; copii `.inainte-28-11`).** Văzut la probă: ținta botului (+1%) îl închide fără ca TradingView să știe ⇒ verificatorul vechi strigă „Pionex n-a deschis nimic” - alarmă falsă de reparat separat.
+
+### Idei 28.11.2026 (PPST Pionex IND, cererea lui: „prag de volatilitate… opțiune bifabilă… vino cu idei”): I-982…I-988
+
+Toate sunt bife în setări, oprite din fabrică (scriptul merge ca v1.4 până bifezi). Niciuna nu blochează o IEȘIRE. Pragurile sunt ipoteze: se
+judecă pe date de după schimbare, nu pe cele care le-au sugerat. Ce se știa dinainte (Proba 14, 27.11, 21 de monede): filtrul „mai agitată ca de
+obicei” (ATR 10 / ATR 100 ≥ 1) înjumătățește tranzacțiile și pierderea pe zi, dar tranzacția medie rămâne pe minus (15 min: −0,14 % față de
+−0,13 %; 1 h: −0,23 % față de −0,25 %); volumul mare la intrare (≥ 1,5 × media) o face mai slabă. Pe 1 minut nu s-a probat niciun filtru.
+
+### I-982 · Frâna pe bot · M · P1
+- **Problema/golul:** Stop Loss-ul botului de semnal din Pionex e pe tranzacție, nu pe bot (corecția lui din 28.11); pe tot botul nu exista nicio frână automată.
+- **Soluția:** Scriptul își ține socoteala (tranzacțiile regulii de la pornirea alertei, după cost, × % din fonduri × levier, compus) și, la pragul ales (15 %), trimite închiderea și nu mai trimite nimic până la o alertă nouă.
+- **Impact:** Pierderea pe un bot are margine și fără el la telefon.
+- **Riscuri/dependențe:** E o estimare, nu soldul din Pionex; la repornirea alertei de către TradingView socoteala pornește de la zero.
+- **Stare 28.11.2026:** v1.5 scris și probat (frâna din Pine = modelul pe ~28.340 de bare, 4 setări), nelivrat — el a cerut și alte modificări.
+
+### I-983 · Prag de volatilitate la intrare · S · P2
+- **Problema/golul:** Pe 1 minut regula face ~59 de tranzacții pe zi (BTW), iar comisionul singur ia 7,6 % pe zi; când lumânările sunt mai mici decât comisionul, o intrare nu are din ce să-l acopere.
+- **Soluția:** Bifă + prag: intră doar dacă mișcarea medie a ultimelor lumânări (ATR, ca % din preț) e peste prag, pornit la costul dus-întors; a doua alegere: „mai agitată ca de obicei” (ATR scurt / ATR lung). Tabelul arată DOVADA cu bifa și fără ea, pe graficul lui.
+- **Impact:** Mai puține tranzacții în apă moartă ⇒ pierdere mai lentă din comision.
+- **Riscuri/dependențe:** Proba 14: nu face tranzacția medie pozitivă; pe 1 minut neprobat.
+
+### I-984 · Ținta în script, nu în Pionex · M · P1
+- **Problema/golul:** 8 din ultimii 10 boți au avut țintă pusă în Pionex (+0,8…1,5 %). Pe 28.11 ținta a închis long-ul WLFI înaintea regulii: scriptul credea botul în poziție, verificatorul a dat alarmă falsă, iar frâna n-ar fi numărat corect.
+- **Soluția:** Bifă + procent: scriptul trimite el ieșirea la +X % de la intrare (în timpul lumânării, ca stopul), apoi așteaptă semnalul următor; ținta din Pionex rămâne nepusă.
+- **Impact:** Botul și scriptul rămân la fel; frâna și verificatorul socotesc ce s-a întâmplat cu adevărat.
+- **Riscuri/dependențe:** Schimbă ieșirile ⇒ variantă nouă a regulii, nedovedită pe randament (dar e ce face el deja de mână în Pionex).
+
+### I-985 · Liniște după ieșire · S · P2
+- **Problema/golul:** Pe 28.11 botul BTW a făcut long 17:35 ⇒ short 17:36 ⇒ ieșit 17:37: două tranzacții în două minute, 0,26 % comision.
+- **Soluția:** Bifă + N lumânări: după orice ieșire, nicio intrare nouă N lumânări (și fără întoarcere pe aceeași lumânare).
+- **Impact:** Taie direct numărul de tranzacții, deci comisionul pe zi.
+- **Riscuri/dependențe:** Poate sări și o intrare bună; neprobat.
+
+### I-986 · Pauză după 3 pierderi la rând · S · P2
+- **Problema/golul:** Radarul a dat pe 28.11 la 15:50 „3 pierderi la rând – pauză” (regula lui, în probă); botul următor a pornit la 17:23.
+- **Soluția:** Bifă: după 3 tranzacții pe minus la rând (socoteala scriptului), nicio intrare X ore sau până la o alertă nouă.
+- **Impact:** Regula lui se ține și când nu e la telefon.
+- **Riscuri/dependențe:** Regula e încă în probă în Radar; numără tranzacțiile unei alerte, nu boții de peste zi.
+
+### I-987 · „Agitată acum” ca în Radar · M · P3
+- **Problema/golul:** Moneda e aleasă din lista „Agitate acum” (5 % pe oră sau volum de 3 ori), dar botul tranzacționează și după ce s-a liniștit.
+- **Soluția:** Bifă: intră doar cât moneda îndeplinește aceeași definiție ca în Radar, socotită pe lumânările graficului.
+- **Impact:** Botul stă când moneda nu mai e ce a fost aleasă.
+- **Riscuri/dependențe:** Nedovedit: „Bilanțul alertelor” din Radar abia măsoară dacă după aprindere prețul continuă sau se întoarce; volumul mare la intrare a ieșit mai slab în Proba 14.
+
+### I-988 · Ore de lucru · S · P4
+- **Problema/golul:** Botul intră și noaptea, când mesajele Radarului așteaptă dimineața.
+- **Soluția:** Bifă + interval de ore (ora României) în care nu se intră; ieșirile merg mereu.
+- **Impact:** Nicio poziție nouă cât doarme.
+- **Riscuri/dependențe:** E control, nu avantaj: filtrul pe sesiune n-a arătat nimic în Proba 14.
