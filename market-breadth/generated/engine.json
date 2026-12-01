@@ -1,16 +1,16 @@
 {
   "data": {
     "sp": {
-      "current_8ma": 0.5821179242079825,
-      "data_date": "2026-11-27",
-      "days_old": 3,
-      "score": 32.8,
-      "zone": "Weakening",
-      "exposure": "40-60%",
-      "weakest": "Peak/Trough Cycle Position (15)",
+      "current_8ma": 0.5874250521617641,
+      "data_date": "2026-11-30",
+      "days_old": 1,
+      "score": 42.0,
+      "zone": "Neutral",
+      "exposure": "60-75%",
+      "weakest": "Bearish Signal Status (25)",
       "trend": "stabil",
-      "momentum": 35,
-      "extra": "momentum(8/200MA) 35",
+      "momentum": 45,
+      "extra": "momentum(8/200MA) 45",
       "_file_age": 0.0
     },
     "uptrend": {
@@ -28,7 +28,7 @@
       "zone": "Neutral",
       "exposure": "60-75%",
       "weakest": "momentum MM50 (51.1%)",
-      "trend": "in scadere (-1.3)",
+      "trend": "stabil",
       "extra": ">MM200 54.3% | >MM50 51.1%",
       "_file_age": 0.0,
       "data_date": "2026-11-30"
@@ -38,24 +38,24 @@
       "zone": "Weakening",
       "exposure": "40-60%",
       "weakest": "trend MM200 (35.1%)",
-      "trend": "in scadere (-1.3)",
+      "trend": "stabil",
       "extra": ">MM200 35.1% | >MM50 40.4%",
       "_file_age": 0.0,
       "data_date": "2026-11-30"
     }
   },
   "master": {
-    "score": -2,
+    "score": -3,
     "stance": "PRUDENTA / DEFENSIV",
     "action": "Redu expunerea, ridica cash, doar setup-uri A+. Protejeaza castigurile.",
-    "confidence": "SCAZUTA - semnale in conflict (1 pozitive / 3 negative)",
+    "confidence": "SCAZUTA - semnale in conflict (1 pozitive / 4 negative)",
     "conflict": true,
     "net_ceiling": 40,
     "scorecard": [
       [
         "Breadth participare (4/4 surse valide)",
         0,
-        "Mixt / racire (idx 42.9, min 24.7)"
+        "Mixt / racire (idx 47.5, min 24.7)"
       ],
       [
         "Market timing (distribution days)",
@@ -76,16 +76,21 @@
         "Intermarket / macro",
         -1,
         "Macro RISK-OFF (VIX term 0.97)"
+      ],
+      [
+        "Small-caps",
+        -1,
+        "raman in urma (risk-off incipient)"
       ]
     ],
     "reconciliation": [
       "Semnale POZITIVE: New Highs - New Lows.",
-      "Semnale NEGATIVE: Market timing (distribution days), Confirmare risc (VIX/credit/breadth pret), Intermarket / macro.",
+      "Semnale NEGATIVE: Market timing (distribution days), Confirmare risc (VIX/credit/breadth pret), Intermarket / macro, Small-caps.",
       "Market timing foloseste sesiuni EOD incheiate (mai proaspete ca breadth-ul) - cand semnaleaza vanzare, are prioritate ca avertisment timpuriu.",
       "Conflictul in sine = incertitudine: redu marimea, nu paria puternic intr-o directie."
     ],
     "pos": 1,
-    "neg": 3
+    "neg": 4
   },
   "analysis": {
     "verdict": "Mixt / racire",
@@ -93,21 +98,25 @@
     "flags": [
       [
         "narrow_market",
-        "\u26a0\ufe0f Piata larga (2800) 24.7 << large-cap 42.9 \u2192 raliu INGUST: RISC/volatilitate ridicata (nu implica randament slab - vezi backtest)"
+        "\u26a0\ufe0f Piata larga (2800) 24.7 << large-cap 47.5 \u2192 raliu INGUST: RISC/volatilitate ridicata (nu implica randament slab - vezi backtest)"
+      ],
+      [
+        "smallcap_lag",
+        "\u26a0\ufe0f Small-caps 37.2 raman in urma \u2192 apetit de risc in scadere"
       ]
     ],
     "regime": "mixed",
-    "idx_avg": 42.9,
+    "idx_avg": 47.5,
     "min": 24.7,
     "max": 53.0
   },
   "detail": {
     "net_ceiling": 40,
-    "binder": "S&P500",
+    "binder": "Broad2800",
     "ceilings": [
       [
         "S&P500",
-        60
+        75
       ],
       [
         "Broad2800",
@@ -123,10 +132,9 @@
       ]
     ],
     "diagnosis": [
-      "Large-cap: S&P 32.8 (Weakening), Nasdaq 53.0 \u2014 slabesc. Momentum S&P (8/200MA): 35.",
-      "Piata larga (~2800 actiuni): 24.7 (Cautious), cu 18.2 pct SUB large-cap. Veriga slaba: Market Breadth (Overall) (15).",
-      "Small-caps (R2K* 37.2): in linie cu large-cap. Veriga slaba: trend MM200 (35.1%).",
-      "Dinamica: Nasdaq* in scadere (-1.3); Small-cap* in scadere (-1.3)."
+      "Large-cap: S&P 42.0 (Neutral), Nasdaq 53.0 \u2014 slabesc. Momentum S&P (8/200MA): 45.",
+      "Piata larga (~2800 actiuni): 24.7 (Cautious), cu 22.8 pct SUB large-cap. Veriga slaba: Market Breadth (Overall) (15).",
+      "Small-caps (R2K* 37.2): raman in urma (risk-off incipient). Veriga slaba: trend MM200 (35.1%)."
     ],
     "playbook": [
       "Plafonul combinat de context este 40%; riscul personal se verifica separat in Guardrail.",
@@ -135,7 +143,7 @@
     ],
     "watch": [
       "Broad2800: peste 45 \u2192 iese din 'ingust'; sub 30 \u2192 risk-off.",
-      "R2K*: sub 34.9 \u2192 small-caps lag (risk-off incipient); peste 50.9 \u2192 conduc.",
+      "R2K*: sub 39.5 \u2192 small-caps lag (risk-off incipient); peste 55.5 \u2192 conduc.",
       "S&P: peste 60 \u2192 Healthy (upgrade); sub 40 \u2192 Weakening (alerta)."
     ],
     "confidence": "SCAZUTA (spread 28.3 \u2014 surse in dezacord, semnalul e fragil)",
