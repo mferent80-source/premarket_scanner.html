@@ -3666,6 +3666,10 @@ pe un singur chart.
 | I-986 | PPST Pionex IND: pauză după 3 pierderi la rând (bifă) — regula lui „3 la rând = gata”, făcută de script | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P2 | propus | ideation | 2026-11-28 |
 | I-987 | PPST Pionex IND: „agitată acum” ca în Radar (bifă) — intră doar cât moneda are 5 % pe oră sau volum de 3 ori cel obișnuit | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | M | P3 | propus | ideation | 2026-11-28 |
 | I-988 | PPST Pionex IND: ore de lucru (bifă) — nu intră în orele alese (ex. noaptea) | pine-scripts: PIVOT-SUPERTREND/PPST_Pionex_IND_v1.5.pine | S | P4 | propus | ideation | 2026-11-28 |
+| I-989 | CM Pionex IND: tabelul judecă setarea adevărată — ținta și stopul din Pionex trecute în script, doar pentru DOVADA și rândul REGULA | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.0.pine | M | P2 | propus | ideation | 2026-12-02 |
+| I-990 | Verificatorul orar: botul lângă regulă și pentru forma CM v1.0, rundele pe „semnal / țintă / stop”, costul real, „alerta e pe altă monedă decât botul” | pine-scripts: PIONEX-COMBO/verifica_semnale.py | M | P2 | propus | ideation | 2026-12-02 |
+| I-991 | Proba adevărată a culorii CM pe graficul de 15 minute — regula scrisă înainte, ≈ 20 de monede, jumătate ținute pentru confirmare | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P1 | propus | ideation | 2026-12-02 |
+| I-992 | CM Pionex IND: banda roșie „NU TRIMITE” când mesajul lipsește, e greșit sau graficul e nestandard | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.0.pine | S | P3 | propus | ideation | 2026-12-02 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
@@ -9514,3 +9518,34 @@ obicei” (ATR 10 / ATR 100 ≥ 1) înjumătățește tranzacțiile și pierdere
 - **Soluția:** Bifă + interval de ore (ora României) în care nu se intră; ieșirile merg mereu.
 - **Impact:** Nicio poziție nouă cât doarme.
 - **Riscuri/dependențe:** E control, nu avantaj: filtrul pe sesiune n-a arătat nimic în Proba 14.
+
+### Idei 02.12.2026 (CM Pionex IND v1.0, cererea lui: „hai sa facem un audit complet aici, optimizare de soft si idei”): I-989…I-992
+Lentile — Trader: pe 1 minut costul × numărul de tranzacții face pierderea (≈ 113 pe zi × 0,15 %), cu sau fără ținta din Pionex (Proba 27). · Designer: tabelul arată regula, nu ce are botul după o țintă pusă în Pionex. · Inginer: starea botului e ținută doar din comenzile trimise; verificatorul orar nu știe forma CM v1.0. · Automator: auditul de azi (regulă ⇄ alertă ⇄ bot) s-a făcut de mână. Auditul întreg: `pine-scripts\CM-PIONEX\AUDIT-CM-PIONEX-2026-12-02.md`. Nerepropuse: I-984 (ținta în script, propusă la PPST) — ținta de 1 % n-a schimbat media în Proba 27.
+
+### I-989 · Tabelul judecă setarea adevărată (ținta și stopul din Pionex) · M · P2
+- **Problema/golul:** Pe 02.12 el a pus în Pionex o țintă de 1 % lângă stopul de −6 %. Scriptul nu află când ele închid poziția: rândul REGULA arată o poziție pe care botul n-o mai are, iar DOVADA judecă regula fără țintă. Ca să afle dacă ținta ajută a fost nevoie de o probă făcută de mână (Proba 27: −11,0 % la 100 de tranzacții cu țintă, −11,6 % fără).
+- **Soluția:** Două câmpuri, „Ținta din Pionex (%)” și „Stopul din Pionex (%)” (0 = nepus). Scriptul le folosește doar în DOVADA și în rândul REGULA (în timpul lumânării, pe maxim / minim, stopul înaintea țintei, ca în Proba 27). Comenzile rămân neschimbate.
+- **Impact:** Vede pe grafic, înainte de bani, ce face o țintă pe moneda aceea; rândul REGULA spune „fără poziție (ținta)” când botul e probabil gol.
+- **Riscuri/dependențe:** Modelul din tabel nu e Pionex (pe viu ținta a încasat +1,13 % net, modelul pune +0,85 %). Două câmpuri în plus într-un script cerut „simplu”. Cere demo, lipit din nou și alertă refăcută.
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\fa_cm10.py`, `test_cm10.py`, `compara_cm10.py`, `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.0.pine` (⇒ v1.1) și README-ul lui.
+
+### I-990 · Verificatorul orar: botul lângă regulă și pentru forma CM v1.0 · M · P2
+- **Problema/golul:** Raportul de la fix vede botul și poziția lui, dar pentru forma CM v1.0 nu pune botul lângă regulă și nu desparte rundele pe felul ieșirii. Pe 02.12 despărțirea (pe semnal 14 runde, −11,32 USDT; la țintă 9 runde, +11,64 USDT) s-a văzut doar prin audit. Tot atunci: 08:08–08:34 alerta era pe WLFIUSDT.P cu semnalul botului de pe BTW, iar tragerea de la 08:31 s-a pierdut fără să strige nimeni.
+- **Soluția:** `forma_alerta.py` învață forma CM v1.0 (20 de setări); `hartie_bot.py` folosește `cm_motor`. Raportul primește, pe fiecare bot de semnal: rundele pe „semnal / ținta din Pionex / stop”, costul real pe rundă, regula pe hârtie pe aceeași fereastră și cât de departe e botul de ce așteaptă proba. Plus un rând în „DE VERIFICAT” când o alertă activă cu semnalul unui bot e pe altă monedă decât botul.
+- **Impact:** Află în raportul de la fix dacă o oră bună e noroc sau altceva și dacă o alertă trage în gol.
+- **Riscuri/dependențe:** Verificatorul e viu: teste întâi, stricări, schimbul nu în jurul minutului :04. Jurnalul botului vine de la colectorul de pe VPS (o citire pe minut).
+- **Fișiere atinse:** `pine-scripts\PIONEX-COMBO\verifica_semnale.py`, `hartie_bot.py`, `test_verifica_semnale.py`, `test_hartie_bot.py`, `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\forma_alerta.py`, `stop-bot\audit_cm10_viu.py` (de unde se ia socoteala).
+
+### I-991 · Proba adevărată a culorii CM pe graficul de 15 minute · M · P1
+- **Problema/golul:** Pe 1 minut regula face ≈ 113 tranzacții pe zi; la 0,15 % cost asta înseamnă ≈ 17 % pe zi doar din cost, iar înainte de cost media e în jur de zero. 164 de încercări pe familie, niciuna dovedită. Singura pârghie cu un semn e intervalul: o singură cifră, nedovedită (încercarea 163: BTW, media pe 15 minute, 100 de tranzacții, +0,17 % pe tranzacție după cost).
+- **Soluția:** O singură probă, cu regula scrisă înainte: culoarea CM (SMA 20, netezirea 2) pe lumânări adevărate de 15 minute, Long + Short, cost 0,15 %, 60–90 de zile, ≈ 20 de monede din lista „Monede de bot” a Radarului, împărțite în două: jumătate pentru citire, jumătate ținute deoparte pentru confirmare. Verdictul pe media pe tranzacție și pe suma pe zi. Fără grilă de setări.
+- **Impact:** Ori se dovedește că nu merge nici pe 15 minute (nu mai plătește costul pe o speranță), ori apare prima setare cu dovadă. Hotărăște unde stă botul.
+- **Riscuri/dependențe:** E ipoteză, de validat pe monede nevăzute și apoi în timp; ar fi încercarea 165, deci pragul de „dovedit” e mai sus. Se face doar la cuvântul lui (hotărârea lui mai veche: fără reglaje noi).
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\proba28_cm_15min.py` (nou), `cm_motor.py`, `_JURNAL_PPST.md`.
+
+### I-992 · Banda roșie „NU TRIMITE” · S · P3
+- **Problema/golul:** Pe 02.12 la 08:03 a fost făcută o alertă cu „Mesajul Pionex” gol. Scriptul nu trimitea nimic, iar tabelul o spunea doar într-un rând mic („OPRIT · lipsește mesajul”).
+- **Soluția:** Când mesajul lipsește, e greșit sau graficul e nestandard, rândul de sus al tabelului devine roșu și spune „NU TRIMITE” + motivul.
+- **Impact:** O alertă mută se vede înainte de a fi creată; se pierde mai puțin timp.
+- **Riscuri/dependențe:** Schimbare de aspect: cere demo, lipit din nou și alertă refăcută. Nu prinde alerta pusă pe altă monedă (asta e la I-990).
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\fa_cm10.py`, `test_cm10.py`, `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.0.pine` (⇒ v1.1).
