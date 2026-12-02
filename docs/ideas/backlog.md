@@ -9545,7 +9545,7 @@ Lentile — Trader: pe 1 minut costul × numărul de tranzacții face pierderea 
 
 ### I-992 · Banda roșie „NU TRIMITE” · S · P3
 - **Problema/golul:** Pe 02.12 la 08:03 a fost făcută o alertă cu „Mesajul Pionex” gol. Scriptul nu trimitea nimic, iar tabelul o spunea doar într-un rând mic („OPRIT · lipsește mesajul”).
-- **Soluția:** Când mesajul lipsește, e greșit sau graficul e nestandard, rândul de sus al tabelului devine roșu și spune „NU TRIMITE” + motivul.
+- **Soluția:** Când mesajul lipsește, e greșit sau graficul e nestandard, rândul de sus al tabelului devine roșu și spune „NU TRIMITE” + motivul. Variantă de cântărit (din recenzia independentă a auditului): la prima lumânare închisă în timp real cu mesajul lipsă, o singură alertă cu text simplu, care apare în jurnalul alertelor din TradingView și fără grafic deschis — de văzut întâi că Pionex ignoră un text care nu e mesajul lui.
 - **Impact:** O alertă mută se vede înainte de a fi creată; se pierde mai puțin timp.
 - **Riscuri/dependențe:** Schimbare de aspect: cere demo, lipit din nou și alertă refăcută. Nu prinde alerta pusă pe altă monedă (asta e la I-990).
 - **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\fa_cm10.py`, `test_cm10.py`, `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.0.pine` (⇒ v1.1).
