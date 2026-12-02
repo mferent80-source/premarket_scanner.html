@@ -14,24 +14,24 @@
       "_file_age": 0.0
     },
     "uptrend": {
-      "score": 34.1,
-      "zone": "Cautious",
-      "exposure": "Defensive (30-60%)",
-      "weakest": "Market Breadth (Overall) (16)",
+      "score": 41.8,
+      "zone": "Neutral",
+      "exposure": "Reduced Exposure (60-80%)",
+      "weakest": "Market Breadth (Overall) (30)",
       "trend": "",
       "extra": "1 warning-uri",
       "_file_age": 0.0,
-      "data_date": "2026-12-01"
+      "data_date": "2026-12-02"
     },
     "ndx": {
-      "score": 54.3,
-      "zone": "Neutral",
-      "exposure": "60-75%",
-      "weakest": "trend MM200 (54.3%)",
-      "trend": "stabil",
-      "extra": ">MM200 54.3% | >MM50 54.3%",
+      "score": 55.3,
+      "zone": "Healthy",
+      "exposure": "75-90%",
+      "weakest": "trend MM200 (55.3%)",
+      "trend": "stabil (+1.0)",
+      "extra": ">MM200 55.3% | >MM50 55.3%",
       "_file_age": 0.0,
-      "data_date": "2026-12-01"
+      "data_date": "2026-12-02"
     },
     "r2k": {
       "score": 38.3,
@@ -41,7 +41,7 @@
       "trend": "stabil",
       "extra": ">MM200 34.0% | >MM50 44.7%",
       "_file_age": 0.0,
-      "data_date": "2026-12-01"
+      "data_date": "2026-12-02"
     }
   },
   "master": {
@@ -55,27 +55,27 @@
       [
         "Breadth participare (4/4 surse valide)",
         0,
-        "Mixt / racire (idx 48.1, min 34.1)"
+        "Mixt / racire (idx 48.6, min 38.3)"
       ],
       [
         "Market timing (distribution days)",
         -1,
-        "max 8 dist.days, 3/3 sub MM50, follow-through recent"
+        "max 8 dist.days, 2/3 sub MM50, follow-through recent"
       ],
       [
         "Confirmare risc (VIX/credit/breadth pret)",
         1,
-        "Mixt / neconcludent (VIX 19.3)"
+        "Mixt / neconcludent (VIX 18.4)"
       ],
       [
         "New Highs - New Lows",
         1,
-        "36\u25b2/1\u25bc (net +35), sanatos (NH domina)"
+        "63\u25b2/2\u25bc (net +61), sanatos (NH domina)"
       ],
       [
         "Intermarket / macro",
         -1,
-        "Macro RISK-OFF (VIX term 0.927)"
+        "Macro RISK-OFF (VIX term 0.908)"
       ],
       [
         "Small-caps",
@@ -97,22 +97,18 @@
     "action": "Semnale mixte. Redu marimea pozitiilor noi, prioritizeaza calitatea.",
     "flags": [
       [
-        "narrow_market",
-        "\u26a0\ufe0f Piata larga (2800) 34.1 << large-cap 48.1 \u2192 raliu INGUST: RISC/volatilitate ridicata (nu implica randament slab - vezi backtest)"
-      ],
-      [
         "smallcap_lag",
         "\u26a0\ufe0f Small-caps 38.3 raman in urma \u2192 apetit de risc in scadere"
       ]
     ],
     "regime": "mixed",
-    "idx_avg": 48.1,
-    "min": 34.1,
-    "max": 54.3
+    "idx_avg": 48.6,
+    "min": 38.3,
+    "max": 55.3
   },
   "detail": {
     "net_ceiling": 60,
-    "binder": "Broad2800",
+    "binder": "Small-cap*",
     "ceilings": [
       [
         "S&P500",
@@ -120,11 +116,11 @@
       ],
       [
         "Broad2800",
-        60
+        80
       ],
       [
         "Nasdaq*",
-        75
+        90
       ],
       [
         "Small-cap*",
@@ -132,8 +128,8 @@
       ]
     ],
     "diagnosis": [
-      "Large-cap: S&P 42.0 (Neutral), Nasdaq 54.3 \u2014 slabesc. Momentum S&P (8/200MA): 45.",
-      "Piata larga (~2800 actiuni): 34.1 (Cautious), cu 14.0 pct SUB large-cap. Veriga slaba: Market Breadth (Overall) (16).",
+      "Large-cap: S&P 42.0 (Neutral), Nasdaq 55.3 \u2014 slabesc. Momentum S&P (8/200MA): 45.",
+      "Piata larga (~2800 actiuni): 41.8 (Neutral), cu 6.8 pct SUB large-cap. Veriga slaba: Market Breadth (Overall) (30).",
       "Small-caps (R2K* 38.3): raman in urma (risk-off incipient). Veriga slaba: trend MM200 (34.0%)."
     ],
     "playbook": [
@@ -143,10 +139,10 @@
     ],
     "watch": [
       "Broad2800: peste 45 \u2192 iese din 'ingust'; sub 30 \u2192 risk-off.",
-      "R2K*: sub 40.1 \u2192 small-caps lag (risk-off incipient); peste 56.1 \u2192 conduc.",
+      "R2K*: sub 40.6 \u2192 small-caps lag (risk-off incipient); peste 56.6 \u2192 conduc.",
       "S&P: peste 60 \u2192 Healthy (upgrade); sub 40 \u2192 Weakening (alerta)."
     ],
-    "confidence": "SCAZUTA (spread 20.2 \u2014 surse in dezacord, semnalul e fragil)",
-    "spread": 20.2
+    "confidence": "MEDIE (spread 17.0 \u2014 divergenta moderata)",
+    "spread": 17.0
   }
 }
