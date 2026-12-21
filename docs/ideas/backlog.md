@@ -3679,11 +3679,11 @@ pe un singur chart.
 | I-999 | CM Pionex IND: etichete „Doar execuție” (BUY / SELL doar la intrările regulii, IEȘI la ieșiri), la alegere din setări | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.6.pine | S | P3 | propus | ideation | 2026-12-21 |
 | I-1000 | Proba intrării „curate”: culoarea + media urcă și față de bara dinainte (o intrare din șase se face azi cu media deja în jos) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
 | I-1001 | Poarta TradingView: poza cu graficul redesenat când fereastra e în fundal + a doua încercare la pornirea la rece | pine-scripts: _unelte/compileaza_in_tv.py | S | P2 | propus | ideation | 2026-12-21 |
-| I-1002 | CM Pionex IND: rândul „PE FELURI” în Detalii — cât au făcut intrările la culoare / inverse / reintrări și câte ieșiri au fost la culoare / Chandelier, pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P2 | propus | ideation | 2026-12-21 |
-| I-1003 | CM Pionex IND: nivelurile de așteptare desenate pe grafic (vârful de reintrare și close-ul de confirmare al inversei), cât ține așteptarea | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-21 |
-| I-1004 | O singură comandă pentru lanțul de verificare al unei versiuni CM (construit ⇒ compilat ⇒ comparat bară cu bară ⇒ auditul comenzilor ⇒ poză ⇒ copie) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | propus | ideation | 2026-12-21 |
+| I-1002 | CM Pionex IND: rândul „PE FELURI” în Detalii — cât au făcut intrările la culoare / inverse / reintrări și câte ieșiri au fost la culoare / Chandelier, pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P2 | făcut | ideation | 2026-12-21 |
+| I-1003 | CM Pionex IND: nivelurile de așteptare desenate pe grafic (vârful de reintrare și close-ul de confirmare al inversei), cât ține așteptarea | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | făcut | ideation | 2026-12-21 |
+| I-1004 | O singură comandă pentru lanțul de verificare al unei versiuni CM (construit ⇒ compilat ⇒ comparat bară cu bară ⇒ auditul comenzilor ⇒ poză ⇒ copie) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | făcut | ideation | 2026-12-21 |
 | I-1005 | Proba reintrării la vârf nou pe date noi, cu mărimea mostrei socotită înainte (≈ 1.500 de reintrări, o singură rulare) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
-| I-1006 | CM Pionex IND: Chandelier cu un selector de mod (Oprit / Doar prag / Prag + reintrare / Tot) în loc de patru bife | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-21 |
+| I-1006 | CM Pionex IND: Chandelier cu un selector de mod (Oprit / Doar prag / Prag + reintrare / Tot) în loc de patru bife | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | făcut | ideation | 2026-12-21 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
