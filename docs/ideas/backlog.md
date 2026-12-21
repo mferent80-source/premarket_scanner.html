@@ -3674,6 +3674,11 @@ pe un singur chart.
 | I-994 | Trend puternic: „confirmarea în plus” pe Short scrisă ACUM, înainte de verdictul de la 26 de ferestre (eu: pragul t calibrat pe același placebo — pe cele 40 de joi de test, 2,8 în loc de 2,3) | crypto/docs/cercetare/2026-12-02-trend-puternic.md, crypto/public/lib/sugestii-ecran.js (sugTrpFisa) | S | P1 | propus | ideation | 2026-12-04 |
 | I-995 | Listele „față de piață” (porn2 și celelalte trei): ~4 din 10 notări nu se judecă niciodată — barele de 1 h există doar pe monedele boților lui; și media listei e pusă față de MEDIANA pieței (o listă la întâmplare iese ~+2,5 pp pe Long, ~−2,7 pp pe Short) | crypto/scripts/lib/tura-sugestii.mjs (urmarireFixa), crypto/scripts/colector.mjs (bare1h, simboluriDepozit) | M | P2 | propus | ideation | 2026-12-04 |
 | I-996 | Acțiunile tokenizate cu numele ≠ baza Pionex (ANT): o listă de rezervă când lista simbolurilor Pionex pică și la pornire, și la tura de clasament + santinela pe contract (perpetuă NOUĂ cu contract de acțiune, neprinsă de nicio regulă ⇒ „de verificat”) | crypto/public/lib/grid-clasament.js (nuCryptoDupaBaza), crypto/scripts/lib/tura-clasament.mjs | S | P3 | propus | ideation | 2026-12-04 |
+| I-997 | CM Pionex IND: proba ieșirilor la comandă, pe moneda și intervalul de pe grafic (o comandă ⇒ tabelul Probei 31 pe moneda aceea) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | propus | ideation | 2026-12-21 |
+| I-998 | CM Pionex IND: rândul „VÂRF” în Detalii — cât din vârful tranzacției dă înapoi ieșirea, măsurat pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.6.pine | S | P2 | propus | ideation | 2026-12-21 |
+| I-999 | CM Pionex IND: etichete „Doar execuție” (BUY / SELL doar la intrările regulii, IEȘI la ieșiri), la alegere din setări | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.6.pine | S | P3 | propus | ideation | 2026-12-21 |
+| I-1000 | Proba intrării „curate”: culoarea + media urcă și față de bara dinainte (o intrare din șase se face azi cu media deja în jos) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
+| I-1001 | Poarta TradingView: poza cu graficul redesenat când fereastra e în fundal + a doua încercare la pornirea la rece | pine-scripts: _unelte/compileaza_in_tv.py | S | P2 | propus | ideation | 2026-12-21 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
@@ -9581,3 +9586,42 @@ Lentile — Trader: pe 1 minut costul × numărul de tranzacții face pierderea 
 - **Impact:** Un bot grid pornit pe o acțiune tokenizată luată drept crypto (prețul urmează bursa americană: salturi la deschidere, piață subțire în rest) — risc prevenit.
 - **Riscuri/dependențe:** Lista de mână se învechește: o probă o compară cu lista Pionex și cere ca fiecare nume din ea să fie încă acțiune. Probabilitate mică (trebuie să pice exact cererea simbolurilor, de două ori la rând).
 - **Fișiere atinse:** `crypto/public/lib/grid-clasament.js` (nuCryptoDupaBaza), `crypto/scripts/lib/tura-clasament.mjs`, `crypto/scripts/colector.mjs` (învățarea la pornire), `crypto/scripts/proba-v100404.mjs`; pentru santinelă și `crypto/public/lib/acasa-ecran.js` (rândul „de verificat”).
+
+### Idei 21.12.2026 (CM Pionex IND v1.5 ⇒ v1.6, cererea lui: „fă audit complet și optimizează plus idei”): I-997…I-1001
+Lentile — Trader: ieșirea la culoare dă înapoi median 83 % din vârf, dar ieșirile rapide (netezire, dă înapoi, Chandelier) ies mai prost după cost (Proba 31); pârghia rămâne intervalul (I-991). · Designer: tabelul arată regula, nu cât dă înapoi ieșirea; etichetele arată toate schimbările de culoare, nu ce a făcut regula. · Inginer: probele 29 / 30 / 31 își copiază regula una de la alta; poza porții minte când fereastra e în fundal. · Automator: o întrebare „pe moneda mea?” cere azi o probă scrisă de mână.
+Excluse: I-989 … I-992 (propuse deja, nu se repropun); ieșirea Chandelier ATR (măsurată în Proba 31: −0,129 … −0,159 % față de −0,100 %, nu se propune).
+
+### I-997 · Proba ieșirilor la comandă, pe moneda de pe grafic · M · P2
+- **Problema/golul:** Întrebarea lui a pornit de pe XDPUSDT.P 3 min, iar Proba 31 a rulat pe 6 monede de pe disc, fără XDP. O întrebare „și pe moneda mea?” cere azi o probă scrisă de mână.
+- **Soluția:** O comandă care primește moneda, intervalul și setarea mediei, ia 14 zile de lumânări, taie 60 % / 40 % și tipărește tabelul Probei 31 (culoare / netezire / dă înapoi) cu gărzile ei (trunchierea). Fiecare rulare se trece singură în jurnal, cu numărul încercării.
+- **Impact:** Decizie mai bună: vede în câteva minute dacă ce i se pare pe un grafic ține pe 14 zile, înainte să schimbe botul.
+- **Riscuri/dependențe:** Fiecare rulare e încă o încercare pe aceeași familie (179 până acum): o monedă „bună” din multe încercate e noroc; pragul de trecere rămâne cel scris înainte. Monedele de pe WEEX care nu sunt pe Binance cer altă sursă de lumânări.
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\proba31_cm_iesire.py` (⇒ unealtă cu argumente), `_JURNAL_PPST.md`.
+
+### I-998 · Rândul „VÂRF” în Detalii · S · P2
+- **Problema/golul:** El a văzut cu ochiul că „pierde jumătate din ce a făcut”. Tabelul are DOVADA după cost, dar nu arată cât din vârf dă înapoi ieșirea, deci nu poate compara ieșirile pe graficul lui.
+- **Soluția:** În Detalii, un rând care arată, pe tranzacțiile închise care au urcat cel puțin cât costul dus-întors, mediana „vârf − ieșire” și cât e din vârf. Doar citire; comenzile nu se ating.
+- **Impact:** Vede pe orice monedă și setare dacă o ieșire rapidă chiar păstrează mai mult, lângă DOVADA care spune dacă și câștigă.
+- **Riscuri/dependențe:** Un rând în plus la Detalii (5 în loc de 4). „Dă înapoi puțin” nu înseamnă câștig: rândul se citește doar împreună cu DOVADA.
+- **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.6.pine` (⇒ v1.7) și README.
+
+### I-999 · Etichete „Doar execuție” · S · P3
+- **Problema/golul:** Etichetele arată fiecare schimbare de culoare, și pe cele la care regula nu face nimic (SELL după o ieșire rapidă, BUY · choppy). Ideea vine din scriptul adus de el pe 21.12.
+- **Soluția:** O alegere în setări: „Toate culorile” (ca acum) sau „Doar execuție” — BUY / SELL doar unde regula intră, IEȘI unde iese fără întoarcere.
+- **Impact:** Graficul se citește mai repede: fiecare etichetă = o comandă care ar pleca.
+- **Riscuri/dependențe:** Schimbare de aspect: cere poză înainte / după. Implicitul rămâne cel de acum, ca scriptul pus peste original să arate la fel.
+- **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.6.pine` (⇒ v1.7).
+
+### I-1000 · Proba intrării „curate” · M · P3
+- **Problema/golul:** Cu netezirea 10, culoarea se face verde și când din fereastră iese o valoare veche, nu doar când prețul urcă: la 14 – 21 % din intrări media e deja în jos față de acum 1 – 3 bare (`audit_cm15_diag.py`).
+- **Soluția:** O probă cu regula scrisă înainte: intrarea cere și ca media să urce față de bara dinainte. Aceleași 6 serii, 60 % / 40 %, același prag de trecere.
+- **Impact:** Ipoteză, nu îmbunătățire garantată: taie intrările făcute pe o medie care coboară. De validat pe date de după.
+- **Riscuri/dependențe:** A 180-a încercare pe familie; în diagnostic intrările acestea nu ieșeau mai prost decât restul, deci așteptarea e că nu trece.
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\proba31_cm_iesire.py` (variantă nouă), `_JURNAL_PPST.md`.
+
+### I-1001 · Poarta TradingView: poza redesenată și a doua încercare · S · P2
+- **Problema/golul:** Pe 21.12 poarta a spus de două ori „NU GĂSESC: Pine Editor” la pornirea la rece (a treia rulare a compilat), iar poza ei a ieșit cu lumânările altei monede și fără studiu, pentru că fereastra stătea în fundal și graficul nu se mai redesena.
+- **Soluția:** La pornirea la rece, o a doua încercare de a deschide editorul după încărcarea completă. Înainte de poză, pagina e trezită (focus emulat, stare activă) și se așteaptă studiul încărcat — cum face `poza_cm16.py`.
+- **Impact:** Timp câștigat și o poză care nu minte: un tabel lipsă se vede la compilare.
+- **Riscuri/dependențe:** Unealta e folosită de mai multe sesiuni: schimbarea trece prin testele ei (`test_poarta_statice.py`).
+- **Fișiere atinse:** `pine-scripts\_unelte\compileaza_in_tv.py`, `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\poza_cm16.py` (modelul).
