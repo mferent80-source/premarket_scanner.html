@@ -3679,11 +3679,11 @@ pe un singur chart.
 | I-999 | CM Pionex IND: etichete „Doar execuție” (BUY / SELL doar la intrările regulii, IEȘI la ieșiri), la alegere din setări | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.6.pine | S | P3 | propus | ideation | 2026-12-21 |
 | I-1000 | Proba intrării „curate”: culoarea + media urcă și față de bara dinainte (o intrare din șase se face azi cu media deja în jos) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
 | I-1001 | Poarta TradingView: poza cu graficul redesenat când fereastra e în fundal + a doua încercare la pornirea la rece | pine-scripts: _unelte/compileaza_in_tv.py | S | P2 | propus | ideation | 2026-12-21 |
-| I-1002 | CM Pionex IND: rândul „PE FELURI” în Detalii — cât au făcut intrările la culoare / inverse / reintrări și câte ieșiri au fost la culoare / Chandelier, pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P2 | propus | ideation | 2026-12-22 |
-| I-1003 | CM Pionex IND: nivelurile de așteptare desenate pe grafic (vârful de reintrare și close-ul de confirmare al inversei), cât ține așteptarea | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-22 |
-| I-1004 | O singură comandă pentru lanțul de verificare al unei versiuni CM (construit ⇒ compilat ⇒ comparat bară cu bară ⇒ auditul comenzilor ⇒ poză ⇒ copie) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | propus | ideation | 2026-12-22 |
-| I-1005 | Proba reintrării la vârf nou pe date noi, cu mărimea mostrei socotită înainte (≈ 1.500 de reintrări, o singură rulare) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-22 |
-| I-1006 | CM Pionex IND: Chandelier cu un selector de mod (Oprit / Doar prag / Prag + reintrare / Tot) în loc de patru bife | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-22 |
+| I-1002 | CM Pionex IND: rândul „PE FELURI” în Detalii — cât au făcut intrările la culoare / inverse / reintrări și câte ieșiri au fost la culoare / Chandelier, pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P2 | propus | ideation | 2026-12-21 |
+| I-1003 | CM Pionex IND: nivelurile de așteptare desenate pe grafic (vârful de reintrare și close-ul de confirmare al inversei), cât ține așteptarea | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-21 |
+| I-1004 | O singură comandă pentru lanțul de verificare al unei versiuni CM (construit ⇒ compilat ⇒ comparat bară cu bară ⇒ auditul comenzilor ⇒ poză ⇒ copie) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | propus | ideation | 2026-12-21 |
+| I-1005 | Proba reintrării la vârf nou pe date noi, cu mărimea mostrei socotită înainte (≈ 1.500 de reintrări, o singură rulare) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
+| I-1006 | CM Pionex IND: Chandelier cu un selector de mod (Oprit / Doar prag / Prag + reintrare / Tot) în loc de patru bife | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-21 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
@@ -9631,8 +9631,8 @@ Excluse: I-989 … I-992 (propuse deja, nu se repropun); ieșirea Chandelier ATR
 - **Riscuri/dependențe:** Unealta e folosită de mai multe sesiuni: schimbarea trece prin testele ei (`test_poarta_statice.py`).
 - **Fișiere atinse:** `pine-scripts\_unelte\compileaza_in_tv.py`, `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\poza_cm16.py` (modelul).
 
-### Idei 22.12.2026 (CM Pionex IND v1.8 ⇒ v1.9, cererea lui: „fă și idei și audit”): I-1002…I-1006
-Lentile — Trader: Chandelier, inversa, armarea și reintrarea pierd toate după cost pe 3 min (Probele 31 – 33); singura bucată pe plus sunt reintrările, pe 71 de tranzacții (t 0,6), deci nedovedită; tabelul nu arată pe graficul lui ce face fiecare bucată. · Designer: după o ieșire Chandelier scriptul așteaptă două praguri care se văd doar ca text; grupul Chandelier a ajuns la 6 setări. · Inginer: scripturile de comparare și de audit al comenzilor sunt copiate de la o versiune la alta (cm16 / 17 / 18). · Automator: lanțul de verificare al unei versiuni a fost rulat de mână de cinci ori în două zile.
+### Idei 21.12.2026 (CM Pionex IND v1.8 ⇒ v1.9, cererea lui: „fă și idei și audit”): I-1002…I-1006
+Lentile — Trader: Chandelier, inversa, armarea și reintrarea pierd toate după cost pe 3 min (Probele 31 – 33); singura bucată pe plus sunt reintrările, pe 71 de tranzacții (t 0,6), deci nedovedită; tabelul nu arată pe graficul lui ce face fiecare bucată. · Designer: după o ieșire Chandelier scriptul așteaptă două praguri care se văd doar ca text; grupul Chandelier a ajuns la 6 setări. · Inginer: scripturile de comparare și de audit al comenzilor sunt copiate de la o versiune la alta (cm16 / 17 / 18). · Automator: lanțul de verificare al unei versiuni a fost rulat de mână de cinci ori într-o zi.
 Excluse: I-991, I-997, I-998, I-999 (propuse deja, nu se repropun); filtre noi de intrare sau de ieșire (185 de încercări pe familie, niciuna dovedită: nu se propun fără probă scrisă înainte); pragul „reintră doar după 4 lumânări” văzut în diagnosticul auditului (ar fi potrivire pe aceleași date).
 
 ### I-1002 · Rândul „PE FELURI” în Detalii · S · P2
@@ -9650,7 +9650,7 @@ Excluse: I-991, I-997, I-998, I-999 (propuse deja, nu se repropun); filtre noi d
 - **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.9.pine`.
 
 ### I-1004 · O singură comandă pentru lanțul de verificare al unei versiuni · M · P2
-- **Problema/golul:** Pe 21 – 22.12 lanțul (construit cu assert ⇒ compilat în poartă ⇒ variantele citite de pe grafic ⇒ comparat bară cu bară cu portul Python ⇒ auditul comenzilor ⇒ poza ⇒ copia pe E: ⇒ rândul din `_ACTIVE.md`) a fost rulat de mână pentru v1.5 … v1.9, cu scripturi copiate de la o versiune la alta (`compara_cm16 / 17 / 18.py`, `audit_cm15 / 17 / 18_comenzi.py`, `regula_cm17 / 18 / 19.py`).
+- **Problema/golul:** Pe 21.12 lanțul (construit cu assert ⇒ compilat în poartă ⇒ variantele citite de pe grafic ⇒ comparat bară cu bară cu portul Python ⇒ auditul comenzilor ⇒ poza ⇒ copia pe E: ⇒ rândul din `_ACTIVE.md`) a fost rulat de mână pentru v1.5 … v1.9, cu scripturi copiate de la o versiune la alta (`compara_cm16 / 17 / 18.py`, `audit_cm15 / 17 / 18_comenzi.py`, `regula_cm17 / 18 / 19.py`).
 - **Soluția:** O unealtă care primește versiunea și lista de variante și rulează tot lanțul, oprindu-se la primul pas picat și tipărind rezumatul gata de pus în README. Portul regulii rămâne unul singur, cu setările ca argumente.
 - **Impact:** Timp câștigat (≈ 20 de minute pe versiune) și risc redus: niciun pas sărit, aceleași gărzi de fiecare dată.
 - **Riscuri/dependențe:** Poarta TradingView e folosită de mai multe sesiuni și lucrează doar pe layoutul ei; unealta doar o apelează. Se leagă de I-1001 (poza redesenată, a doua încercare la pornirea la rece).
