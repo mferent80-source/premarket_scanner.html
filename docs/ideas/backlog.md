@@ -3679,6 +3679,11 @@ pe un singur chart.
 | I-999 | CM Pionex IND: etichete „Doar execuție” (BUY / SELL doar la intrările regulii, IEȘI la ieșiri), la alegere din setări | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.6.pine | S | P3 | propus | ideation | 2026-12-21 |
 | I-1000 | Proba intrării „curate”: culoarea + media urcă și față de bara dinainte (o intrare din șase se face azi cu media deja în jos) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-21 |
 | I-1001 | Poarta TradingView: poza cu graficul redesenat când fereastra e în fundal + a doua încercare la pornirea la rece | pine-scripts: _unelte/compileaza_in_tv.py | S | P2 | propus | ideation | 2026-12-21 |
+| I-1002 | CM Pionex IND: rândul „PE FELURI” în Detalii — cât au făcut intrările la culoare / inverse / reintrări și câte ieșiri au fost la culoare / Chandelier, pe graficul lui | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P2 | propus | ideation | 2026-12-22 |
+| I-1003 | CM Pionex IND: nivelurile de așteptare desenate pe grafic (vârful de reintrare și close-ul de confirmare al inversei), cât ține așteptarea | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-22 |
+| I-1004 | O singură comandă pentru lanțul de verificare al unei versiuni CM (construit ⇒ compilat ⇒ comparat bară cu bară ⇒ auditul comenzilor ⇒ poză ⇒ copie) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P2 | propus | ideation | 2026-12-22 |
+| I-1005 | Proba reintrării la vârf nou pe date noi, cu mărimea mostrei socotită înainte (≈ 1.500 de reintrări, o singură rulare) | pine-scripts: PIVOT-SUPERTREND/_proba-ppst-2026-11-26 | M | P3 | propus | ideation | 2026-12-22 |
+| I-1006 | CM Pionex IND: Chandelier cu un selector de mod (Oprit / Doar prag / Prag + reintrare / Tot) în loc de patru bife | pine-scripts: CM-PIONEX/CM_Pionex_IND_v1.9.pine | S | P3 | propus | ideation | 2026-12-22 |
 
 ### Status update 2026-09-03 — I-355..I-358 FACUTE + cercetare pe roboti de top
 **Facute in Paznic v3:** I-355 (delta reala din takerlongshortRatio) · I-356 (conturi mici vs
@@ -9625,3 +9630,42 @@ Excluse: I-989 … I-992 (propuse deja, nu se repropun); ieșirea Chandelier ATR
 - **Impact:** Timp câștigat și o poză care nu minte: un tabel lipsă se vede la compilare.
 - **Riscuri/dependențe:** Unealta e folosită de mai multe sesiuni: schimbarea trece prin testele ei (`test_poarta_statice.py`).
 - **Fișiere atinse:** `pine-scripts\_unelte\compileaza_in_tv.py`, `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\poza_cm16.py` (modelul).
+
+### Idei 22.12.2026 (CM Pionex IND v1.8 ⇒ v1.9, cererea lui: „fă și idei și audit”): I-1002…I-1006
+Lentile — Trader: Chandelier, inversa, armarea și reintrarea pierd toate după cost pe 3 min (Probele 31 – 33); singura bucată pe plus sunt reintrările, pe 71 de tranzacții (t 0,6), deci nedovedită; tabelul nu arată pe graficul lui ce face fiecare bucată. · Designer: după o ieșire Chandelier scriptul așteaptă două praguri care se văd doar ca text; grupul Chandelier a ajuns la 6 setări. · Inginer: scripturile de comparare și de audit al comenzilor sunt copiate de la o versiune la alta (cm16 / 17 / 18). · Automator: lanțul de verificare al unei versiuni a fost rulat de mână de cinci ori în două zile.
+Excluse: I-991, I-997, I-998, I-999 (propuse deja, nu se repropun); filtre noi de intrare sau de ieșire (185 de încercări pe familie, niciuna dovedită: nu se propun fără probă scrisă înainte); pragul „reintră doar după 4 lumânări” văzut în diagnosticul auditului (ar fi potrivire pe aceleași date).
+
+### I-1002 · Rândul „PE FELURI” în Detalii · S · P2
+- **Problema/golul:** El a spus „las ambele și văd eu ce aleg”, dar DOVADA arată un singur număr pentru toată regula. Cu Chandelier, inversa, armarea și reintrarea pornite, pe graficul lui nu se vede care bucată trage în sus și care în jos; azi asta se vede doar în probele de pe disc, făcute pe alte monede.
+- **Soluția:** În Detalii, un rând care arată câte tranzacții și cât au făcut după cost intrările la culoare, cele inverse și reintrările, plus câte ieșiri au fost la culoare și câte la Chandelier. Doar citire; regula și comenzile nu se ating.
+- **Impact:** Decizie mai bună: alege bifele după ce face fiecare pe moneda și intervalul lui, nu după o medie pe alte monede.
+- **Riscuri/dependențe:** Pe un singur grafic sunt zeci de tranzacții pe fel: rândul arată și numărul, iar sub 30 scrie „mostră mică”. Un rând în plus la Detalii.
+- **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.9.pine` (⇒ versiunea următoare) și README.
+
+### I-1003 · Nivelurile de așteptare desenate pe grafic · S · P3
+- **Problema/golul:** După o ieșire Chandelier scriptul așteaptă două praguri: o închidere sub lumânarea de ieșire (⇒ intră invers) și o închidere peste vârful vechi (⇒ reintră). Ele apar doar ca text în rândurile ACUM și IEȘIRE.
+- **Soluția:** Două linii scurte, punctate, cât ține așteptarea: vârful de reintrare și close-ul de confirmare al inversei. Dispar când așteptarea se anulează. Desenate cu linii, ca pragul Chandelier (fără plot).
+- **Impact:** Vede dintr-o privire ce urmează; mai puține întrebări „de ce a intrat aici”.
+- **Riscuri/dependențe:** Bugetul de linii al scriptului (500: linia CM 300 + pragul 190) ⇒ cele două linii se refolosesc, nu se adună. Schimbare de aspect: cere poză înainte / după.
+- **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.9.pine`.
+
+### I-1004 · O singură comandă pentru lanțul de verificare al unei versiuni · M · P2
+- **Problema/golul:** Pe 21 – 22.12 lanțul (construit cu assert ⇒ compilat în poartă ⇒ variantele citite de pe grafic ⇒ comparat bară cu bară cu portul Python ⇒ auditul comenzilor ⇒ poza ⇒ copia pe E: ⇒ rândul din `_ACTIVE.md`) a fost rulat de mână pentru v1.5 … v1.9, cu scripturi copiate de la o versiune la alta (`compara_cm16 / 17 / 18.py`, `audit_cm15 / 17 / 18_comenzi.py`, `regula_cm17 / 18 / 19.py`).
+- **Soluția:** O unealtă care primește versiunea și lista de variante și rulează tot lanțul, oprindu-se la primul pas picat și tipărind rezumatul gata de pus în README. Portul regulii rămâne unul singur, cu setările ca argumente.
+- **Impact:** Timp câștigat (≈ 20 de minute pe versiune) și risc redus: niciun pas sărit, aceleași gărzi de fiecare dată.
+- **Riscuri/dependențe:** Poarta TradingView e folosită de mai multe sesiuni și lucrează doar pe layoutul ei; unealta doar o apelează. Se leagă de I-1001 (poza redesenată, a doua încercare la pornirea la rece).
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\compara_cm18.py`, `audit_cm18_comenzi.py`, `regula_cm19.py`; `pine-scripts\SENTIMENT-DESK\_unelte\citeste_date.py`, `pine-scripts\_unelte\compileaza_in_tv.py` (doar apelate).
+
+### I-1005 · Proba reintrării pe date noi, cu mărimea mostrei socotită înainte · M · P3
+- **Problema/golul:** Reintrările sunt singura bucată pe plus din Proba 33 (+0,226 % după cost), dar pe 71 de tranzacții cu abaterea ≈ 3,2 % (t 0,6) nu se poate spune dacă e noroc. Diagnosticul auditului arată și că plusul vine din câteva tranzacții mari.
+- **Soluția:** O probă nouă, scrisă înainte de cifre, pe date pe care nu s-a lucrat: ≈ 20 de monede × 8 săptămâni, cât trebuie pentru ≈ 1.500 de reintrări (mostra la care un +0,2 % adevărat iese cu t ≥ 2 în patru cazuri din cinci). O singură rulare, pragul de trecere al casei, judecata pe pachet (Chandelier + reintrare față de doar culoarea), nu doar pe reintrări.
+- **Impact:** Ipoteză de validat pe date de după, nu îmbunătățire garantată: dacă trece, reintrarea are dovadă; dacă pică, bifa rămâne oprită cu motiv.
+- **Riscuri/dependențe:** A 186-a încercare pe familie. Reintrarea nu există fără ieșirea Chandelier dinainte, care ea însăși pierde. Cere lumânări de 1 minut pentru 20 de monede × 8 săptămâni.
+- **Fișiere atinse:** `pine-scripts\PIVOT-SUPERTREND\_proba-ppst-2026-11-26\proba33_cm_reintrare.py` (⇒ probă nouă), `_JURNAL_PPST.md`.
+
+### I-1006 · Chandelier cu un selector de mod · S · P3
+- **Problema/golul:** Grupul Chandelier are 6 setări (pornit, multiplicator, ATR, intrare inversă, armare, reintrare). O bifă uitată schimbă regula, iar orice schimbare cere alerta refăcută cu botul fără poziție.
+- **Soluția:** Un selector „Oprit / Doar prag / Prag + reintrare / Tot / La alegere” care pune bifele; „La alegere” lasă setările de acum. Subsolul tabelului arată modul într-un cuvânt.
+- **Impact:** Risc redus de setare greșită pe viu; setarea se citește dintr-o privire.
+- **Riscuri/dependențe:** Schimbă felul în care se setează ⇒ la trecere alerta lui se face din nou. Implicitul rămâne „Oprit”.
+- **Fișiere atinse:** `pine-scripts\CM-PIONEX\CM_Pionex_IND_v1.9.pine` și README.
