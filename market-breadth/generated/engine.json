@@ -14,24 +14,24 @@
       "_file_age": 0.0
     },
     "uptrend": {
-      "score": 35.2,
-      "zone": "Cautious",
-      "exposure": "Defensive (30-60%)",
-      "weakest": "Market Breadth (Overall) (19)",
+      "score": 51.4,
+      "zone": "Neutral",
+      "exposure": "Reduced Exposure (60-80%)",
+      "weakest": "Market Breadth (Overall) (30)",
       "trend": "",
       "extra": "1 warning-uri",
       "_file_age": 0.0,
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     "ndx": {
-      "score": 51.3,
+      "score": 55.1,
       "zone": "Healthy",
       "exposure": "75-90%",
-      "weakest": "momentum MM50 (43.6%)",
-      "trend": "stabil",
-      "extra": ">MM200 56.4% | >MM50 43.6%",
+      "weakest": "momentum MM50 (50.0%)",
+      "trend": "in crestere (+3.8)",
+      "extra": ">MM200 58.5% | >MM50 50.0%",
       "_file_age": 0.0,
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     },
     "r2k": {
       "score": 32.8,
@@ -41,41 +41,41 @@
       "trend": "stabil",
       "extra": ">MM200 29.8% | >MM50 37.2%",
       "_file_age": 0.0,
-      "data_date": "2026-12-23"
+      "data_date": "2026-12-24"
     }
   },
   "master": {
-    "score": -1,
+    "score": 0,
     "stance": "MIXT / PRUDENTA SELECTIVA",
     "action": "Selectiv, pozitii noi mai mici, stopuri stranse. Nu supra-dimensiona.",
-    "confidence": "SCAZUTA - semnale in conflict (1 pozitive / 2 negative)",
+    "confidence": "SCAZUTA - semnale in conflict (2 pozitive / 2 negative)",
     "conflict": true,
     "net_ceiling": 60,
     "scorecard": [
       [
         "Breadth participare (4/4 surse valide)",
         0,
-        "Mixt / racire (idx 47.0, min 32.8)"
+        "Mixt / racire (idx 49.0, min 32.8)"
       ],
       [
         "Market timing (distribution days)",
         -1,
-        "max 6 dist.days, 2/3 sub MM50, follow-through recent"
+        "max 6 dist.days, 1/3 sub MM50, follow-through recent"
       ],
       [
         "Confirmare risc (VIX/credit/breadth pret)",
-        0,
-        "Mixt / neconcludent (VIX 15.7)"
+        1,
+        "Mixt / neconcludent (VIX 14.8)"
       ],
       [
         "New Highs - New Lows",
         1,
-        "37\u25b2/4\u25bc (net +33), sanatos (NH domina)"
+        "52\u25b2/2\u25bc (net +50), sanatos (NH domina)"
       ],
       [
         "Intermarket / macro",
         0,
-        "Macro neutru/mixt (VIX term 0.818)"
+        "Macro neutru/mixt (VIX term 0.792)"
       ],
       [
         "Small-caps",
@@ -84,12 +84,12 @@
       ]
     ],
     "reconciliation": [
-      "Semnale POZITIVE: New Highs - New Lows.",
+      "Semnale POZITIVE: Confirmare risc (VIX/credit/breadth pret), New Highs - New Lows.",
       "Semnale NEGATIVE: Market timing (distribution days), Small-caps.",
       "Market timing foloseste sesiuni EOD incheiate (mai proaspete ca breadth-ul) - cand semnaleaza vanzare, are prioritate ca avertisment timpuriu.",
       "Conflictul in sine = incertitudine: redu marimea, nu paria puternic intr-o directie."
     ],
-    "pos": 1,
+    "pos": 2,
     "neg": 2
   },
   "analysis": {
@@ -102,13 +102,13 @@
       ]
     ],
     "regime": "mixed",
-    "idx_avg": 47.0,
+    "idx_avg": 49.0,
     "min": 32.8,
-    "max": 51.3
+    "max": 55.1
   },
   "detail": {
     "net_ceiling": 60,
-    "binder": "Broad2800",
+    "binder": "Small-cap*",
     "ceilings": [
       [
         "S&P500",
@@ -116,7 +116,7 @@
       ],
       [
         "Broad2800",
-        60
+        80
       ],
       [
         "Nasdaq*",
@@ -128,9 +128,10 @@
       ]
     ],
     "diagnosis": [
-      "Large-cap: S&P 42.8 (Neutral), Nasdaq 51.3 \u2014 slabesc. Momentum S&P (8/200MA): 30.",
-      "Piata larga (~2800 actiuni): 35.2 (Cautious), cu 11.8 pct SUB large-cap. Veriga slaba: Market Breadth (Overall) (19).",
-      "Small-caps (R2K* 32.8): raman in urma (risk-off incipient). Veriga slaba: trend MM200 (29.8%)."
+      "Large-cap: S&P 42.8 (Neutral), Nasdaq 55.1 \u2014 slabesc. Momentum S&P (8/200MA): 30.",
+      "Piata larga (~2800 actiuni): 51.4 (Neutral). Veriga slaba: Market Breadth (Overall) (30).",
+      "Small-caps (R2K* 32.8): raman in urma (risk-off incipient). Veriga slaba: trend MM200 (29.8%).",
+      "Dinamica: Nasdaq* in crestere (+3.8)."
     ],
     "playbook": [
       "Plafonul combinat de context este 60%; riscul personal se verifica separat in Guardrail.",
@@ -139,10 +140,10 @@
     ],
     "watch": [
       "Broad2800: peste 45 \u2192 iese din 'ingust'; sub 30 \u2192 risk-off.",
-      "R2K*: sub 39.0 \u2192 small-caps lag (risk-off incipient); peste 55.0 \u2192 conduc.",
+      "R2K*: sub 41.0 \u2192 small-caps lag (risk-off incipient); peste 57.0 \u2192 conduc.",
       "S&P: peste 60 \u2192 Healthy (upgrade); sub 40 \u2192 Weakening (alerta)."
     ],
-    "confidence": "SCAZUTA (spread 18.5 \u2014 surse in dezacord, semnalul e fragil)",
-    "spread": 18.5
+    "confidence": "SCAZUTA (spread 22.3 \u2014 surse in dezacord, semnalul e fragil)",
+    "spread": 22.3
   }
 }
